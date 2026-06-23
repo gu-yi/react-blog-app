@@ -1,14 +1,13 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+// 文件路径：src/main.jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
 import router from './router'
 import './index.css'
-import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-     {/* RouterProvider 将路由注入到应用 */}
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    {/* RouterProvider 将路由注入到应用 */}
     <RouterProvider router={router} />
-  </StrictMode>,
+  </React.StrictMode>
 )

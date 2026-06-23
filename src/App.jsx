@@ -1,53 +1,14 @@
-import  { useState ,useMemo } from 'react' // 导入 React 的 useState 和 useMemo 钩子
+
 import { Outlet } from 'react-router-dom'
 import NavBar from './components/NavBar'
-import CategoryFilter from './components/CategoryFilter'
-import BlogCard from './components/BlogCard'
+
 
 
 // 文件路径：src/App.jsx
 import './App.css'
 
 function App() {
-   const [articles] = useState( [
-    {
-      id: 1, title: 'React 入门完全指南',
-      summary: '从零开始学习 React Hooks，涵盖 useState、useEffect 等核心概念。',
-      date: '2026-05-10', category: 'React', cover: '/images/1.png'
-    },
-    {
-      id: 2, title: 'JavaScript 异步编程详解',
-      summary: '一文搞懂 Promise、async/await、事件循环与微任务队列。',
-      date: '2026-05-08', category: 'JavaScript', cover: '/images/2.png'
-    },
-    {
-      id: 3, title: 'CSS Grid 布局实战',
-      summary: '用 CSS Grid 轻松实现复杂的响应式布局。',
-      date: '2026-05-05', category: 'CSS', cover: '/images/3.png'
-    }
-  ])
-const [activeCategory, setActiveCategory]=useState('全部')
-
-
-//提取所有分类
-const categories = useMemo(()=>{
-  const cats=articles.map(a => a.category)
-  return ['全部',...new Set(cats)] 
-
-},[articles])
- 
-//过滤文章
-const filteredArticles = useMemo(()=>{
-  if(activeCategory==='全部'){
-    return articles
-  }else{
-    return articles.filter(a => a.category === activeCategory)
-  }
-},[activeCategory,articles])
-
-//筛选文章
-
-
+  
 
 
   return (
@@ -57,36 +18,6 @@ const filteredArticles = useMemo(()=>{
 
       {/* 主内容区 */}
       <main className="container">
-         <h2 className="section-title">最新文章</h2>
-          {/* 子组件：接收 props（categories, activeCategory）和回调（onCategoryChange） */}
-        <CategoryFilter
-          categories={categories}
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-        />
-
-        <p className="result-info">共 {filteredArticles.length} 篇</p>
-     {
-      articles.length==0?(<p className="empty-tip">该分类下暂无文章！</p>):(
-        <div className="articles">
-            {
-             
-              filteredArticles.map(article => (
-                <BlogCard
-                  key={article.id}
-                  id={article.id}
-                  cover={article.cover}
-                  title={article.title}
-                  category={article.category}
-                  summary={article.summary}
-                  date={article.date}
-                />
-              ))
-              
-            }
-        </div>
-      )
-     }
       <Outlet />
       </main>
 
