@@ -1,5 +1,6 @@
 import  { useState ,useMemo } from 'react' // 导入 React 的 useState 和 useMemo 钩子
 import NavBar from './components/NavBar'
+import CategoryFilter from './components/CategoryFilter'
 // 文件路径：src/App.jsx
 import './App.css'
 
@@ -53,18 +54,12 @@ const filteredArticles = useMemo(()=>{
       {/* 主内容区 */}
       <main className="container">
          <h2 className="section-title">最新文章</h2>
-         {/* 分类筛选按钮组 */}
-        <div className="category-bar">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              className={activeCategory === cat ? 'active' : ''}
-              onClick={() => setActiveCategory(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+          {/* 子组件：接收 props（categories, activeCategory）和回调（onCategoryChange） */}
+        <CategoryFilter
+          categories={categories}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+        />
 
         <p className="result-info">共 {filteredArticles.length} 篇</p>
      {
@@ -90,7 +85,7 @@ const filteredArticles = useMemo(()=>{
       </main>
 
       <footer className="footer">
-        <p>© 2024 RUNOOB Blog. Powered by React.</p>
+        <p>© 2026 博客. Powered by React.</p>
       </footer>
     </div>
   )
