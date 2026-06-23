@@ -1,7 +1,10 @@
 import  { useState ,useMemo } from 'react' // 导入 React 的 useState 和 useMemo 钩子
+import { Outlet } from 'react-router-dom'
 import NavBar from './components/NavBar'
 import CategoryFilter from './components/CategoryFilter'
 import BlogCard from './components/BlogCard'
+
+
 // 文件路径：src/App.jsx
 import './App.css'
 
@@ -71,6 +74,7 @@ const filteredArticles = useMemo(()=>{
               filteredArticles.map(article => (
                 <BlogCard
                   key={article.id}
+                  id={article.id}
                   cover={article.cover}
                   title={article.title}
                   category={article.category}
@@ -83,6 +87,7 @@ const filteredArticles = useMemo(()=>{
         </div>
       )
      }
+      <Outlet />
       </main>
 
       <footer className="footer">
