@@ -1,4 +1,5 @@
 import  { useState ,useMemo } from 'react' // 导入 React 的 useState 和 useMemo 钩子
+import NavBar from './components/NavBar'
 // 文件路径：src/App.jsx
 import './App.css'
 
@@ -47,13 +48,7 @@ const filteredArticles = useMemo(()=>{
   return (
     <div className="app">
       {/* 顶部导航栏 */}
-      <header className="navbar">
-        <h1 className="logo">RUNOOB Blog</h1>
-        <nav>
-          <a href="/">首页</a>
-          <a href="#">关于</a>
-        </nav>
-      </header>
+      <NavBar />
 
       {/* 主内容区 */}
       <main className="container">
