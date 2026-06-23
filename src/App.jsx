@@ -1,6 +1,7 @@
 import  { useState ,useMemo } from 'react' // 导入 React 的 useState 和 useMemo 钩子
 import NavBar from './components/NavBar'
 import CategoryFilter from './components/CategoryFilter'
+import BlogCard from './components/BlogCard'
 // 文件路径：src/App.jsx
 import './App.css'
 
@@ -66,18 +67,18 @@ const filteredArticles = useMemo(()=>{
       articles.length==0?(<p className="empty-tip">该分类下暂无文章！</p>):(
         <div className="articles">
             {
+             
               filteredArticles.map(article => (
-                <div key={article.id} className="article-card"> 
-                <img src={article.cover} alt={article.title} className="card-cover" />
-          
-                 <div className="card-content">
-                  <span className="card-category">{article.category}</span>
-                  <h3 className="card-title">{article.title}</h3>
-                  <p className="card-summary">{article.summary}</p>
-                  <span className="card-date">{article.date}</span>
-                </div>
-                </div>
+                <BlogCard
+                  key={article.id}
+                  cover={article.cover}
+                  title={article.title}
+                  category={article.category}
+                  summary={article.summary}
+                  date={article.date}
+                />
               ))
+              
             }
         </div>
       )
