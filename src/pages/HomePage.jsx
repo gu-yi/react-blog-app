@@ -67,21 +67,6 @@ function HomePage() {
     return result
   }, [articles, activeCategory, keyword])
 
-function useDebounce(value, delay = 300) {
-  const [debouncedValue, setDebouncedValue] = useState(value)
-
-  useEffect(() => {
-    // 设置定时器：delay ms 后更新 debouncedValue
-    const timer = setTimeout(() => {
-      setDebouncedValue(value)
-    }, delay)
-
-    // 清理函数：如果 value 在 delay 内又变了，清除上一个定时器
-    return () => clearTimeout(timer)
-  }, [value, delay])
-
-  return debouncedValue
-}
   return (
     <div>
       <h2 className="section-title">最新文章</h2>
