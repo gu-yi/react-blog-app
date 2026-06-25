@@ -1,4 +1,4 @@
-import '../app.css'
+import '../App.css'
 
 function CategoryFilter({ categories, activeCategory, onCategoryChange }) {
      return (
